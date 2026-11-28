@@ -1,0 +1,9 @@
+Name:         worker-batch-8d4f
+Namespace:    prod
+Node:         ip-10-0-4-19.ec2.internal
+Status:       Running
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  12m                default-scheduler  Successfully assigned prod/worker-batch-8d4f
+  Warning  BackOff    2m (x8 over 9m)    kubelet            Back-off restarting failed container worker (OOMKilled)

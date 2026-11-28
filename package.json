@@ -1,0 +1,287 @@
+{
+  "name": "zovo-k8s-events-status-viewer",
+  "displayName": "Kubernetes Events & Pod Viewer",
+  "description": "Inspect kubectl get events, pod status JSON and kubectl describe dumps offline: CrashLoopBackOff, OOMKilled, ImagePullBackOff, restarts, root pods and leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-k8s-events-status-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-k8s-events-status-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-k8s-events-status-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "kubernetes",
+    "k8s",
+    "kubectl",
+    "pods",
+    "events",
+    "crashloopbackoff",
+    "oomkilled",
+    "devops",
+    "diagnostics",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-k8sevents.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-k8sevents.viewer",
+        "displayName": "Kubernetes Events & Pod Viewer",
+        "selector": [
+          { "filenamePattern": "*.k8s-events.json" },
+          { "filenamePattern": "*.pod-status.json" },
+          { "filenamePattern": "*.k8s-status.json" },
+          { "filenamePattern": "*.kubectl-describe.txt" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoK8sEvents.openWith",
+        "title": "Open in Kubernetes Events & Pod Viewer",
+        "category": "Kubernetes Events & Pod Viewer",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "zovoK8sEvents.openSample",
+        "title": "Open the Sample Pod Status",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.openWalkthrough",
+        "title": "Get Started",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.auditK8sEvents",
+        "title": "Audit Kubernetes events or pod status (Pro, 1 free try)",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.diffK8sEvents",
+        "title": "Compare two Kubernetes status snapshots (Pro, 1 free try)",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.exportK8sEventsInventory",
+        "title": "Export Kubernetes events inventory (Pro, 1 free try)",
+        "category": "Kubernetes Events & Pod Viewer"
+      },
+      {
+        "command": "zovoK8sEvents.zovoPro.auditK8sEvents",
+        "title": "Zovo Pro: Audit Kubernetes events or pod status"
+      },
+      {
+        "command": "zovoK8sEvents.zovoPro.diffK8sEvents",
+        "title": "Zovo Pro: Compare two Kubernetes status snapshots"
+      },
+      {
+        "command": "zovoK8sEvents.zovoPro.exportK8sEventsInventory",
+        "title": "Zovo Pro: Export Kubernetes events inventory"
+      },
+      {
+        "command": "zovoK8sEvents.zovoTitle.auditK8sEvents",
+        "title": "Zovo Pro: Audit Kubernetes events or pod status"
+      },
+      {
+        "command": "zovoK8sEvents.zovoTitle.diffK8sEvents",
+        "title": "Zovo Pro: Compare two Kubernetes status snapshots"
+      },
+      {
+        "command": "zovoK8sEvents.zovoTitle.exportK8sEventsInventory",
+        "title": "Zovo Pro: Export Kubernetes events inventory"
+      },
+      {
+        "command": "zovoK8sEvents.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoK8sEvents.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoK8sEvents.zovoTitle.auditK8sEvents",
+          "when": "activeCustomEditorId == 'zovo-k8sevents.viewer' && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoK8sEvents.zovoTitle.diffK8sEvents",
+          "when": "activeCustomEditorId == 'zovo-k8sevents.viewer' && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoK8sEvents.zovoTitle.exportK8sEventsInventory",
+          "when": "activeCustomEditorId == 'zovo-k8sevents.viewer' && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoK8sEvents.openWith",
+          "when": "resourceFilename =~ /\\.(k8s-events\\.json|pod-status\\.json|k8s-status\\.json|kubectl-describe\\.txt)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoK8sEvents.zovoPro.auditK8sEvents",
+          "when": "resourceFilename =~ /\\.(k8s-events\\.json|pod-status\\.json|k8s-status\\.json|kubectl-describe\\.txt)$/i && !explorerResourceIsFolder && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoK8sEvents.zovoPro.diffK8sEvents",
+          "when": "resourceFilename =~ /\\.(k8s-events\\.json|pod-status\\.json|k8s-status\\.json|kubectl-describe\\.txt)$/i && !explorerResourceIsFolder && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoK8sEvents.zovoPro.exportK8sEventsInventory",
+          "when": "resourceFilename =~ /\\.(k8s-events\\.json|pod-status\\.json|k8s-status\\.json|kubectl-describe\\.txt)$/i && !explorerResourceIsFolder && config.zovoK8sEvents.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoK8sEvents.auditK8sEvents", "when": "config.zovoK8sEvents.showProTools" },
+        { "command": "zovoK8sEvents.diffK8sEvents", "when": "config.zovoK8sEvents.showProTools" },
+        { "command": "zovoK8sEvents.exportK8sEventsInventory", "when": "config.zovoK8sEvents.showProTools" },
+        { "command": "zovoK8sEvents.zovoPro.auditK8sEvents", "when": "false" },
+        { "command": "zovoK8sEvents.zovoPro.diffK8sEvents", "when": "false" },
+        { "command": "zovoK8sEvents.zovoPro.exportK8sEventsInventory", "when": "false" },
+        { "command": "zovoK8sEvents.zovoTitle.auditK8sEvents", "when": "false" },
+        { "command": "zovoK8sEvents.zovoTitle.diffK8sEvents", "when": "false" },
+        { "command": "zovoK8sEvents.zovoTitle.exportK8sEventsInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Kubernetes Events & Pod Viewer",
+      "properties": {
+        "zovoK8sEvents.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Kubernetes event JSON, pod status JSON and kubectl describe files up to this size open in Kubernetes Events & Pod Viewer."
+        },
+        "zovoK8sEvents.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed events, pod containers, cluster metadata and findings shown on one page."
+        },
+        "zovoK8sEvents.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (incident audit, snapshot diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoK8sEvents.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Kubernetes event or pod status files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoK8sEvents.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.k8sevents.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoK8sEvents.start",
+        "title": "Get started with Kubernetes Events & Pod Viewer",
+        "description": "Inspect kubectl get events, pod status JSON and kubectl describe dumps offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Kubernetes events or pod status file",
+            "description": "Click any .k8s-events.json, .pod-status.json, .k8s-status.json or .kubectl-describe.txt file in the Explorer, or run Open in Kubernetes Events & Pod Viewer.\n[Open the sample pod status](command:zovoK8sEvents.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .pod-status.json file open in the viewer showing CrashLoopBackOff, OOMKilled containers, restarts, metadata and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoK8sEvents.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
